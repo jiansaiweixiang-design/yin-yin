@@ -1,0 +1,6 @@
+{
+  "name": "Longer Studio",
+  "description": "UV 打印与激光雕刻一体化工艺案例设计与设备控制工作台",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

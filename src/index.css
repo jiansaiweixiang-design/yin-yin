@@ -1,0 +1,263 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f1f2f6;
+  --sf: #ffffff;
+  --sub: #f6f7fa;
+  --hv: #eceef4;
+  --bd: #e7e9f0;
+  --bd2: #d8dce6;
+  --t1: #0c1017;
+  --t2: #5a6375;
+  --t3: #8c95a6;
+  --ac: #2563eb;
+  --acs: #ebf2ff;
+  --uv: #2563eb;
+  --lz: #c2410c;
+  --ok: #15803d;
+  --warn: #dc2626;
+  --inv: #111622;
+  --ink: #ffffff;
+  --vp: #e9ecf2;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #111318;
+  --sf: #181b21;
+  --sub: #1f232b;
+  --hv: #262b35;
+  --bd: #282d37;
+  --bd2: #363d4a;
+  --t1: #eef1f6;
+  --t2: #9ca5b5;
+  --t3: #6f7889;
+  --ac: #528bff;
+  --acs: #192847;
+  --uv: #60a5fa;
+  --lz: #fb923c;
+  --ok: #22c55e;
+  --warn: #ef4444;
+  --inv: #eef1f6;
+  --ink: #11141b;
+  --vp: #0d0f13;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--t1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.font-mono-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.checker-bg {
+  background-color: var(--sub);
+  background-image:
+    linear-gradient(45deg, var(--hv) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--hv) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--hv) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--hv) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bd2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--t3);
+}
+
+/* Range inputs */
+input[type="range"] {
+  accent-color: var(--ac);
+  cursor: pointer;
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(0%); opacity: 0.9; }
+  100% { transform: translateY(100%); opacity: 0.9; }
+}
+
+.animate-scan-line {
+  animation: scanSweep 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 2.6s ease-in-out infinite;
+}
+
+@keyframes peelMotion {
+  0%, 15% { transform: translateX(0%) rotate(0deg); opacity: 0.96; }
+  55%, 75% { transform: translateX(46%) rotate(-9deg); opacity: 0.85; }
+  100% { transform: translateX(0%) rotate(0deg); opacity: 0.96; }
+}
+
+.animate-peel-film {
+  animation: peelMotion 3.6s ease-in-out infinite;
+  transform-origin: bottom right;
+}
+
+@keyframes domeGrow {
+  0%, 15% { transform: scaleY(0.18); opacity: 0.55; }
+  55%, 80% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.18); opacity: 0.55; }
+}
+
+.animate-dome-grow {
+  animation: domeGrow 3.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes lentRock {
+  0%, 100% { transform: perspective(500px) rotateY(-14deg); }
+  50% { transform: perspective(500px) rotateY(14deg); }
+}
+
+.animate-lent-rock {
+  animation: lentRock 3s ease-in-out infinite;
+}
+
+@keyframes realignSlide {
+  0%, 15% { transform: translate(38px, 14px) rotate(6deg); opacity: 0.72; }
+  55%, 85% { transform: translate(0px, 0px) rotate(0deg); opacity: 1; }
+  100% { transform: translate(38px, 14px) rotate(6deg); opacity: 0.72; }
+}
+
+.animate-realign {
+  animation: realignSlide 3.4s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.55)); opacity: 0.85; }
+  50% { filter: drop-shadow(0 0 14px rgba(52, 211, 153, 0.95)); opacity: 1; }
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes craftGemFlash {
+  0% { filter: blur(8px) brightness(1.45) saturate(0.75); }
+  55% { filter: blur(2px) brightness(1.18); }
+  100% { filter: blur(0px) brightness(1.03) saturate(1.28) contrast(1.08); }
+}
+
+@keyframes craftGemSweep {
+  0% { opacity: 0.95; transform: translateY(-110%); }
+  100% { opacity: 0; transform: translateY(180%); }
+}
+
+.animate-craft-gem-flash {
+  animation: craftGemFlash 0.85s ease-out both;
+}
+
+.animate-craft-gem-sweep {
+  animation: craftGemSweep 0.85s ease-out both;
+}
+
+/* Visual Craft Process Diagram Animations */
+@keyframes procWipe {
+  0%, 100% { transform: translateX(-18px) rotate(-6deg); }
+  50% { transform: translateX(22px) rotate(4deg); }
+}
+.animate-proc-wipe {
+  animation: procWipe 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes procScan {
+  0% { transform: translateY(-28px); opacity: 0.2; }
+  20%, 80% { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0.2; }
+}
+.animate-proc-scan {
+  animation: procScan 2.2s ease-in-out infinite;
+}
+
+@keyframes procHead {
+  0%, 100% { transform: translateX(-24px); }
+  50% { transform: translateX(24px); }
+}
+.animate-proc-head {
+  animation: procHead 2.1s ease-in-out infinite;
+}
+
+@keyframes procFlip {
+  0%, 20% { transform: scaleY(1); }
+  45%, 55% { transform: scaleY(0.14); }
+  80%, 100% { transform: scaleY(1); }
+}
+.animate-proc-flip {
+  animation: procFlip 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes procPeel {
+  0%, 18% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.95; }
+  62%, 82% { transform: translate(16px, -14px) rotate(-14deg); opacity: 0.85; }
+  100% { transform: translate(0px, 0px) rotate(0deg); opacity: 0.95; }
+}
+.animate-proc-peel {
+  animation: procPeel 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: bottom left;
+}
+
+@keyframes procCharge {
+  0%, 100% { opacity: 0.35; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+.animate-proc-charge {
+  animation: procCharge 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes procLayerFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+.animate-proc-float {
+  animation: procLayerFloat 2.4s ease-in-out infinite;
+}
+
+

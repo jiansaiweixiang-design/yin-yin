@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f1f2f6;
+  --sf: #ffffff;
+  --sub: #f6f7fa;
+  --hv: #eceef4;
+  --bd: #e7e9f0;
+  --bd2: #d8dce6;
+  --t1: #0c1017;
+  --t2: #5a6375;
+  --t3: #8c95a6;
+  --ac: #2563eb;
+  --acs: #ebf2ff;
+  --uv: #2563eb;
+  --lz: #c2410c;
+  --ok: #15803d;
+  --warn: #dc2626;
+  --inv: #111622;
+  --ink: #ffffff;
+  --vp: #e9ecf2;
+  color-scheme: light;
+}
+
+:root.dark {
+  --bg: #111318;
+  --sf: #181b21;
+  --sub: #1f232b;
+  --hv: #262b35;
+  --bd: #282d37;
+  --bd2: #363d4a;
+  --t1: #eef1f6;
+  --t2: #9ca5b5;
+  --t3: #6f7889;
+  --ac: #528bff;
+  --acs: #192847;
+  --uv: #60a5fa;
+  --lz: #fb923c;
+  --ok: #22c55e;
+  --warn: #ef4444;
+  --inv: #eef1f6;
+  --ink: #11141b;
+  --vp: #0d0f13;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--t1);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.checker-bg {
+  background-color: var(--sub);
+  background-image:
+    linear-gradient(45deg, var(--hv) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--hv) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--hv) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--hv) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bd2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--t3);
+}
+
+/* Range inputs */
+input[type="range"] {
+  accent-color: var(--ac);
+  cursor: pointer;
+}
+
+@keyframes scanSweep {
+  0% { transform: translateY(0%); opacity: 0.9; }
+  100% { transform: translateY(100%); opacity: 0.9; }
+}
+
+.animate-scan-line {
+  animation: scanSweep 1.3s ease-in-out infinite alternate;
+}
